@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { data } from '../data'
 import { Reveal } from '../hooks/useReveal'
 import SectionLabel from './SectionLabel'
@@ -7,40 +7,55 @@ import styles from './Experience.module.css'
 
 export default function Experience() {
   const [open, setOpen] = useState(0)
+  const reduced = useReducedMotion()
 
   return (
     <section id="work" className={styles.section}>
-      <div className={styles.wrap}>
-        <Reveal><SectionLabel index={1} title="experience" sub="Consulting, implementation, and enterprise tech" /></Reveal>
+      <div className="shell">
+        <SectionLabel
+          index={1}
+          title="Experience"
+          sub="Consulting, implementation, and enterprise tech."
+        />
 
         <div className={styles.list}>
-          {data.experience.map((exp, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div className={styles.item} data-open={open === i}>
-                <button className={styles.header} onClick={() => setOpen(open === i ? -1 : i)}>
-                  <div className={styles.headerLeft}>
-                    <div className={styles.role}>{exp.role}</div>
-                    <div className={styles.company}>{exp.company}</div>
-                  </div>
-                  <div className={styles.headerRight}>
-                    {exp.current && <span className={styles.badge}>Current</span>}
-                    <span className={styles.date}>{exp.period}</span>
-                    <span className={styles.chevron} data-open={open === i}>›</span>
-                  </div>
-                </button>
+          {data.experience.map((job, index) => (
+            <Reveal key={job.company} delay={index * 0.06}>
+              <div className={styles.item} data-open={open === index}>
+                <h3 className={styles.heading}>
+                  <button
+                    className={styles.header}
+                    type="button"
+                    onClick={() => setOpen(open === index ? -1 : index)}
+                    aria-expanded={open === index}
+                    aria-controls={`experience-${index}`}
+                  >
+                    <span className={styles.index} aria-hidden="true">0{index + 1}</span>
+                    <span className={styles.headerLeft}>
+                      <span className={styles.role}>{job.role}</span>
+                      <span className={styles.company}>{job.company}</span>
+                    </span>
+                    <span className={styles.headerRight}>
+                      {job.current && <span className={styles.badge}>Current</span>}
+                      <span className={styles.date}>{job.period}</span>
+                      <span className={styles.chevron} data-open={open === index} aria-hidden="true">+</span>
+                    </span>
+                  </button>
+                </h3>
 
                 <AnimatePresence initial={false}>
-                  {open === i && (
+                  {open === index && (
                     <motion.div
+                      id={`experience-${index}`}
                       className={styles.body}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      transition={reduced ? { duration: 0.01 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <ul className={styles.bullets}>
-                        {exp.bullets.map((b, j) => (
-                          <li key={j}>{b}</li>
+                        {job.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
                         ))}
                       </ul>
                     </motion.div>

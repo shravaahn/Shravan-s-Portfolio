@@ -1,121 +1,125 @@
 .section {
-  padding: 5rem 0;
-  background: var(--bg);
-}
-
-.wrap {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  margin-bottom: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 4rem);
 }
 
-.block {
-  background: var(--bg2);
-  padding: 1.5rem 1.75rem;
-  transition: background 0.2s;
+.blockWrap {
+  border-top: 1px solid var(--line);
+  padding-block: 1.4rem;
 }
 
-.block:hover { background: var(--bg3); }
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.blockIndex {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--a);
-  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  letter-spacing: -0.02em;
 }
 
 .pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.45rem;
 }
 
 .pill {
-  font-size: 12px;
-  color: var(--muted2);
-  background: var(--bg4);
-  border: 1px solid var(--border);
-  padding: 4px 12px;
-  font-family: var(--font-body);
-  font-weight: 400;
-  transition: border-color 0.2s, color 0.2s;
-  cursor: default;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .pill:hover {
-  border-color: var(--border3);
-  color: var(--text);
+  border-color: var(--ink);
 }
 
 .pill.key {
-  border-color: rgba(124,111,255,0.35);
-  color: var(--text);
-  background: rgba(124,111,255,0.07);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .certStrip {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.certTitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .certCard {
-  background: var(--bg2);
-  padding: 1.4rem 1.75rem;
   display: flex;
   align-items: center;
-  gap: 1.1rem;
-  transition: background 0.2s;
+  gap: 0.9rem;
 }
-
-.certCard:hover { background: var(--bg3); }
 
 .certBadge {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #1a2a5e, #0d1a3a);
-  border: 1px solid rgba(124,111,255,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--a);
-  text-align: center;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
 }
 
 .certName {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #fff;
-  margin-bottom: 3px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .certIssuer {
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--muted);
 }
 
-@media (max-width: 650px) {
-  .grid { grid-template-columns: 1fr; }
-  .certStrip { grid-template-columns: 1fr; }
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certStrip {
+    grid-template-columns: 1fr;
+  }
 }

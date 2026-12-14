@@ -53,6 +53,7 @@ export const data = {
     {
       id: '001',
       name: 'Workday–Zendesk Integration Platform',
+      image: '/work/workday-zendesk.jpg',
       tags: ['Workflow Automation', 'HR Tech', 'System Integration', 'Workday', 'Zendesk'],
       desc: 'Event-driven integration automating employee onboarding and leave request workflows. Mapped requirements to data flows, defined field-level contracts, built multi-step ticket orchestration across HR and IT.',
       highlight: true,
@@ -60,6 +61,7 @@ export const data = {
     {
       id: '002',
       name: 'Internal Task & Time Tracker App',
+      image: '/work/task-tracker.jpg',
       tags: ['Full Stack', 'Process Efficiency', 'Internal Tooling'],
       desc: 'Full-stack productivity tool monitoring task assignments, time logs, and workload — replaced manual status updates with a clean reporting dashboard. Spec\'d, designed, and delivered end-to-end.',
       link: null,
@@ -67,6 +69,7 @@ export const data = {
     {
       id: '003',
       name: 'Cloud Microservice — Spring Boot + Elasticsearch',
+      image: '/work/cloud-microservice.jpg',
       tags: ['Java', 'Spring Boot', 'MongoDB', 'Docker', 'REST APIs'],
       desc: 'Cloud-native microservice with MongoDB for storage, Elasticsearch for full-text search, RESTful CRUD APIs, Docker deployment. Built for scale.',
       link: 'https://github.com/shravahn/Mongo_Elastic_DemoMaster',
@@ -74,6 +77,7 @@ export const data = {
     {
       id: '004',
       name: 'PLC Data Analysis Mobile App',
+      image: '/work/plc-app.jpg',
       tags: ['Flutter', 'Dart', 'Android', 'IoT'],
       desc: 'Flutter app visualizing real-time PLC sensor data — secure login, machine/date filtering, reporting dashboard. Improved engineering team productivity by 15%.',
       link: 'https://github.com/shravahn/App-for-PLC',

@@ -1,38 +1,30 @@
-import { useEffect } from 'react'
-import Lenis from 'lenis'
 import Cursor from './components/Cursor'
-import ParticleCanvas from './components/ParticleCanvas'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Ticker from './components/Ticker'
-import Experience from './components/Experience'
 import Projects from './components/Projects'
+import Experience from './components/Experience'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import FloatingCta from './components/FloatingCta'
 
 export default function App() {
-  useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
-  }, [])
-
   return (
     <>
+      <a className="skipLink" href="#main">Skip to content</a>
       <Cursor />
-      <ParticleCanvas />
-      <div style={{ position: 'relative', zIndex: 1 }}>
-        <Nav />
+      <Nav />
+      <main id="main">
         <Hero />
         <Ticker />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Contact />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
+      <FloatingCta />
     </>
   )
 }

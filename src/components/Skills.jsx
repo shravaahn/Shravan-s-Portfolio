@@ -8,34 +8,42 @@ const keySkills = ['Workday HCM', 'Zendesk', 'ClickUp', 'Requirement Gathering',
 export default function Skills() {
   return (
     <section id="skills" className={styles.section}>
-      <div className={styles.wrap}>
-        <Reveal><SectionLabel index={3} title="skills" sub="Functional consulting meets technical depth" /></Reveal>
+      <div className="shell">
+        <SectionLabel
+          index={3}
+          title="Skills"
+          sub="Functional consulting meets technical depth."
+        />
 
         <div className={styles.grid}>
-          {data.skills.map((group, i) => (
-            <Reveal key={group.category} delay={i * 0.07}>
-              <div className={styles.block}>
-                <div className={styles.label}>{group.category}</div>
-                <div className={styles.pills}>
-                  {group.items.map(item => (
-                    <span
+          {data.skills.map((group, index) => (
+            <Reveal key={group.category} delay={index * 0.05} className={styles.blockWrap}>
+              <section className={styles.block} aria-labelledby={`skill-group-${index}`}>
+                <div className={styles.blockHead}>
+                  <span className={styles.blockIndex} aria-hidden="true">0{index + 1}</span>
+                  <h3 id={`skill-group-${index}`} className={styles.label}>{group.category}</h3>
+                </div>
+                <ul className={styles.pills}>
+                  {group.items.map((item) => (
+                    <li
                       key={item}
                       className={`${styles.pill} ${keySkills.includes(item) ? styles.key : ''}`}
                     >
                       {item}
-                    </span>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.3}>
+        <Reveal delay={0.2}>
           <div className={styles.certStrip}>
-            {data.certs.map(cert => (
+            <span className={styles.certTitle}>Certifications</span>
+            {data.certs.map((cert) => (
               <div key={cert.name} className={styles.certCard}>
-                <div className={styles.certBadge}>WD<br />PRO</div>
+                <span className={styles.certBadge} aria-hidden="true">{cert.abbr}</span>
                 <div>
                   <div className={styles.certName}>{cert.name}</div>
                   <div className={styles.certIssuer}>{cert.issuer}</div>

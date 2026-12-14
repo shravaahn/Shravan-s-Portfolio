@@ -1,16 +1,48 @@
-.wrap { margin-bottom: 2.5rem; }
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--a);
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
+  color: var(--accent);
+}
+
+.index {
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
 }
 
 .sub {
-  color: var(--muted2);
-  font-size: 0.88rem;
-  font-weight: 300;
+  max-width: 34ch;
+  padding-bottom: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .sub {
+    max-width: 100%;
+  }
 }

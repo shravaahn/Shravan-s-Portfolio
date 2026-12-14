@@ -1,73 +1,59 @@
 import { useEffect, useRef } from 'react'
+import styles from './Cursor.module.css'
 
 export default function Cursor() {
   const dotRef = useRef(null)
   const ringRef = useRef(null)
-  const pos = useRef({ x: 0, y: 0 })
-  const ring = useRef({ x: 0, y: 0 })
-  const raf = useRef(null)
 
   useEffect(() => {
-    const onMove = (e) => {
-      pos.current = { x: e.clientX, y: e.clientY }
+    const finePointer = window.matchMedia('(pointer: fine)').matches
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!finePointer || reducedMotion) return
+
+    document.documentElement.dataset.cursor = 'on'
+
+    const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+    const ring = { ...pointer }
+    let frame = 0
+
+    const onMove = (event) => {
+      pointer.x = event.clientX
+      pointer.y = event.clientY
       if (dotRef.current) {
-        dotRef.current.style.left = e.clientX + 'px'
-        dotRef.current.style.top = e.clientY + 'px'
+        dotRef.current.style.transform = `translate(${pointer.x}px, ${pointer.y}px)`
       }
     }
 
     const loop = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.1
-      ring.current.y += (pos.current.y - ring.current.y) * 0.1
+      ring.x += (pointer.x - ring.x) * 0.2
+      ring.y += (pointer.y - ring.y) * 0.2
       if (ringRef.current) {
-        ringRef.current.style.left = ring.current.x + 'px'
-        ringRef.current.style.top = ring.current.y + 'px'
+        ringRef.current.style.transform = `translate(${ring.x}px, ${ring.y}px)`
       }
-      raf.current = requestAnimationFrame(loop)
+      frame = requestAnimationFrame(loop)
     }
 
-    const onEnter = () => {
-      if (ringRef.current) {
-        ringRef.current.style.transform = 'translate(-50%,-50%) scale(2.2)'
-        ringRef.current.style.borderColor = 'var(--a2)'
-        ringRef.current.style.opacity = '0.6'
-      }
-    }
-    const onLeave = () => {
-      if (ringRef.current) {
-        ringRef.current.style.transform = 'translate(-50%,-50%) scale(1)'
-        ringRef.current.style.borderColor = 'var(--a)'
-        ringRef.current.style.opacity = '1'
-      }
+    const onOver = (event) => {
+      const target = event.target.closest('a, button, [data-cursor]')
+      if (ringRef.current) ringRef.current.dataset.hover = target ? 'true' : 'false'
     }
 
-    window.addEventListener('mousemove', onMove)
-    document.querySelectorAll('a, button, [data-cursor]').forEach(el => {
-      el.addEventListener('mouseenter', onEnter)
-      el.addEventListener('mouseleave', onLeave)
-    })
-    raf.current = requestAnimationFrame(loop)
+    window.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseover', onOver, { passive: true })
+    frame = requestAnimationFrame(loop)
 
     return () => {
       window.removeEventListener('mousemove', onMove)
-      cancelAnimationFrame(raf.current)
+      document.removeEventListener('mouseover', onOver)
+      cancelAnimationFrame(frame)
+      delete document.documentElement.dataset.cursor
     }
   }, [])
 
   return (
-    <>
-      <div ref={dotRef} style={{
-        position: 'fixed', width: 8, height: 8, borderRadius: '50%',
-        background: 'var(--a)', pointerEvents: 'none', zIndex: 9999,
-        transform: 'translate(-50%,-50%)', mixBlendMode: 'screen',
-        transition: 'transform 0.1s'
-      }} />
-      <div ref={ringRef} style={{
-        position: 'fixed', width: 34, height: 34, borderRadius: '50%',
-        border: '1px solid var(--a)', pointerEvents: 'none', zIndex: 9998,
-        transform: 'translate(-50%,-50%)', mixBlendMode: 'screen',
-        transition: 'transform 0.25s ease, border-color 0.25s, opacity 0.25s'
-      }} />
-    </>
+    <div className={styles.cursor} aria-hidden="true">
+      <div ref={dotRef} className={styles.dot} />
+      <div ref={ringRef} className={styles.ring} data-hover="false" />
+    </div>
   )
 }

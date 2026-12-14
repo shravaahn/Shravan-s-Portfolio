@@ -2,9 +2,16 @@ import styles from './SectionLabel.module.css'
 
 export default function SectionLabel({ index, title, sub }) {
   return (
-    <div className={styles.wrap}>
-      <div className={styles.eyebrow}>// {index.toString().padStart(2,'0')} — {title}</div>
+    <header className={styles.head}>
+      <div>
+        <div className={styles.eyebrow}>
+          <span className={styles.index}>{String(index).padStart(2, '0')}</span>
+          <span aria-hidden="true">/</span>
+          <span>{title}</span>
+        </div>
+        <h2 className={styles.title}>{title}</h2>
+      </div>
       {sub && <p className={styles.sub}>{sub}</p>}
-    </div>
+    </header>
   )
 }
